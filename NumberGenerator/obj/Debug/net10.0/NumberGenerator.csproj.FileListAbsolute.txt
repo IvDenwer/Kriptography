@@ -24,3 +24,30 @@
 /home/ivden/projects/bbs/NumberGenerator/bin/Debug/net10.0/runtimes/win-x86/native/libSkiaSharp.dll
 /home/ivden/projects/bbs/NumberGenerator/obj/Debug/net10.0/NumberGenerator.csproj.AssemblyReference.cache
 /home/ivden/projects/bbs/NumberGenerator/obj/Debug/net10.0/NumberGe.DA8B38C9.Up2Date
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\NumberGenerator.exe
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\NumberGenerator.deps.json
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\NumberGenerator.runtimeconfig.json
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\NumberGenerator.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\NumberGenerator.pdb
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\ScottPlot.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\SkiaSharp.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\linux-arm\native\libSkiaSharp.so
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\linux-arm64\native\libSkiaSharp.so
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\linux-musl-x64\native\libSkiaSharp.so
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\linux-x64\native\libSkiaSharp.so
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\bin\Debug\net10.0\runtimes\win-x86\native\libSkiaSharp.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.csproj.AssemblyReference.cache
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.AssemblyInfoInputs.cache
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.AssemblyInfo.cs
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.csproj.CoreCompileInputs.cache
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.sourcelink.json
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGe.DA8B38C9.Up2Date
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\refint\NumberGenerator.dll
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.pdb
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\NumberGenerator.genruntimeconfig.cache
+C:\Users\IvDen\OneDrive\Рабочий стол\Kripto_lab2\Kriptography\NumberGenerator\obj\Debug\net10.0\ref\NumberGenerator.dll

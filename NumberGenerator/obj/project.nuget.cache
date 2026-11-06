@@ -1,15 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "aHs2ZHxFtR8=",
+  "dgSpecHash": "C5n76cz3k74=",
   "success": true,
-  "projectFilePath": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
+  "projectFilePath": "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj",
   "expectedPackageFiles": [
-    "/home/ivden/.nuget/packages/scottplot/5.0.39/scottplot.5.0.39.nupkg.sha512",
-    "/home/ivden/.nuget/packages/skiasharp/2.88.8/skiasharp.2.88.8.nupkg.sha512",
-    "/home/ivden/.nuget/packages/skiasharp.nativeassets.linux.nodependencies/2.88.8/skiasharp.nativeassets.linux.nodependencies.2.88.8.nupkg.sha512",
-    "/home/ivden/.nuget/packages/skiasharp.nativeassets.macos/2.88.8/skiasharp.nativeassets.macos.2.88.8.nupkg.sha512",
-    "/home/ivden/.nuget/packages/skiasharp.nativeassets.win32/2.88.8/skiasharp.nativeassets.win32.2.88.8.nupkg.sha512",
-    "/home/ivden/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.13/microsoft.aspnetcore.app.ref.10.0.13.nupkg.sha512"
+    "C:\\Users\\IvDen\\.nuget\\packages\\scottplot\\5.0.39\\scottplot.5.0.39.nupkg.sha512",
+    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp\\2.88.8\\skiasharp.2.88.8.nupkg.sha512",
+    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.linux.nodependencies\\2.88.8\\skiasharp.nativeassets.linux.nodependencies.2.88.8.nupkg.sha512",
+    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.8\\skiasharp.nativeassets.macos.2.88.8.nupkg.sha512",
+    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.8\\skiasharp.nativeassets.win32.2.88.8.nupkg.sha512"
   ],
   "logs": []
 }
