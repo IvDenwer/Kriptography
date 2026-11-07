@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NumberGenerator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdb1aae4d34785b1d3488f5594e01dd93fb05a8a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07202982fac4d25ab0c59a5acd93ee309a431055")]
 [assembly: System.Reflection.AssemblyProductAttribute("NumberGenerator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NumberGenerator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

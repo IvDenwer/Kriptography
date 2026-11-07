@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj": {}
+    "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj": {}
   },
   "projects": {
-    "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj": {
+    "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj",
+        "projectUniqueName": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
         "projectName": "NumberGenerator",
-        "projectPath": "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj",
-        "packagesPath": "C:\\Users\\IvDen\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\obj\\",
+        "projectPath": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
+        "packagesPath": "/home/ivden/.nuget/packages/",
+        "outputPath": "/home/ivden/projects/bbs/NumberGenerator/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\IvDen\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/ivden/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -24,7 +24,6 @@
         },
         "frameworks": {
           "net10.0": {
-            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -39,16 +38,15 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0": {
-          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "ScottPlot": {
               "target": "Package",
-              "version": "[5.0.39, )"
+              "version": "[5.1.59, )"
             }
           },
           "imports": [
@@ -67,7 +65,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

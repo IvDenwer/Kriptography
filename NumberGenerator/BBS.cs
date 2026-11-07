@@ -28,7 +28,7 @@ class Program {
         return result;
     }
 
-    public static void Draw(ref BigInteger[] data, int count)
+    public static void Draw(ref BigInteger[] data, BigInteger p, BigInteger q, BigInteger x0, int count)
     {
         double[] doubleData = new double[data.Length];
         for (int i = 0; i < data.Length; i++) doubleData[i] = (double)data[i];
@@ -36,13 +36,13 @@ class Program {
         for(int i =0; i < x.Length; i++) x[i] = i;
         
         Plot myplot = new();
-        myplot.Title("Случайность генератора");
+        myplot.Title($"Случайность генератора с данными p = {p}, q = {q}, x0 ={x0}");
         myplot.XLabel("Индекс элемента");
         myplot.YLabel("Случайное число");
         var scatter = myplot.Add.Scatter(x, doubleData);
         scatter.LineWidth = 0;
         scatter.Color = Colors.Blue.WithAlpha(0.6);
-        string filePath = $"C:/Users/IvDen/OneDrive/Рабочий стол/Kripto_lab2/Kriptography/plot{count+1}.png";
+        string filePath = $"/home/ivden/projects/bbs/plot{count+1}.png";
         scatter.MarkerStyle.Size = 5;
         scatter.MarkerStyle.Shape = ScottPlot.MarkerShape.FilledCircle;
 
@@ -114,7 +114,7 @@ class Program {
         {
         Console.WriteLine($"\nНабор данных {count + 1}, p = {p}, q = {q}, x0 = {x0}");
            BigInteger[] result = Generator(p,q,x0,10000);
-           Draw(ref result, count);
+           Draw(ref result,p,q,x0, count);
            RecursionController(p,q,x0, 1000);
            FrequencyTest(ref result);
         }else Console.WriteLine("Числа p и q не соответсвуют требованиям");

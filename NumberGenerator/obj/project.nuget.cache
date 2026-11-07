@@ -1,14 +1,19 @@
 {
   "version": 2,
-  "dgSpecHash": "C5n76cz3k74=",
+  "dgSpecHash": "Q/rFyglnCk4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\IvDen\\OneDrive\\Рабочий стол\\Kripto_lab2\\Kriptography\\NumberGenerator\\NumberGenerator.csproj",
+  "projectFilePath": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\IvDen\\.nuget\\packages\\scottplot\\5.0.39\\scottplot.5.0.39.nupkg.sha512",
-    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp\\2.88.8\\skiasharp.2.88.8.nupkg.sha512",
-    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.linux.nodependencies\\2.88.8\\skiasharp.nativeassets.linux.nodependencies.2.88.8.nupkg.sha512",
-    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.8\\skiasharp.nativeassets.macos.2.88.8.nupkg.sha512",
-    "C:\\Users\\IvDen\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.8\\skiasharp.nativeassets.win32.2.88.8.nupkg.sha512"
+    "/home/ivden/.nuget/packages/harfbuzzsharp/8.3.1.1/harfbuzzsharp.8.3.1.1.nupkg.sha512",
+    "/home/ivden/.nuget/packages/harfbuzzsharp.nativeassets.linux/8.3.1.1/harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg.sha512",
+    "/home/ivden/.nuget/packages/harfbuzzsharp.nativeassets.macos/8.3.1.1/harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg.sha512",
+    "/home/ivden/.nuget/packages/harfbuzzsharp.nativeassets.win32/8.3.1.1/harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg.sha512",
+    "/home/ivden/.nuget/packages/scottplot/5.1.59/scottplot.5.1.59.nupkg.sha512",
+    "/home/ivden/.nuget/packages/skiasharp/3.119.0/skiasharp.3.119.0.nupkg.sha512",
+    "/home/ivden/.nuget/packages/skiasharp.harfbuzz/3.119.0/skiasharp.harfbuzz.3.119.0.nupkg.sha512",
+    "/home/ivden/.nuget/packages/skiasharp.nativeassets.linux.nodependencies/3.119.0/skiasharp.nativeassets.linux.nodependencies.3.119.0.nupkg.sha512",
+    "/home/ivden/.nuget/packages/skiasharp.nativeassets.macos/3.119.0/skiasharp.nativeassets.macos.3.119.0.nupkg.sha512",
+    "/home/ivden/.nuget/packages/skiasharp.nativeassets.win32/3.119.0/skiasharp.nativeassets.win32.3.119.0.nupkg.sha512"
   ],
   "logs": []
 }
