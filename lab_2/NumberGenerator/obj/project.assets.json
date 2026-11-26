@@ -578,11 +578,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
+      "projectUniqueName": "/home/ivden/projects/Kriptography/lab_2/NumberGenerator/NumberGenerator.csproj",
       "projectName": "NumberGenerator",
-      "projectPath": "/home/ivden/projects/bbs/NumberGenerator/NumberGenerator.csproj",
+      "projectPath": "/home/ivden/projects/Kriptography/lab_2/NumberGenerator/NumberGenerator.csproj",
       "packagesPath": "/home/ivden/.nuget/packages/",
-      "outputPath": "/home/ivden/projects/bbs/NumberGenerator/obj/",
+      "outputPath": "/home/ivden/projects/Kriptography/lab_2/NumberGenerator/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/ivden/.nuget/NuGet/NuGet.Config"
