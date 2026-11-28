@@ -1,0 +1,11 @@
+# Visual Studio / .NET build artifacts
+obj/
+bin/
+*.nuget.g.props
+*.nuget.g.targets
+project.assets.json
+project.nuget.cache
+
+# Java artifacts and crash logs
+*.class
+hs_err_pid*.log
