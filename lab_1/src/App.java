@@ -183,7 +183,7 @@ public class App {
         return m;
     }
 
-    public static int[] runFeistel(int[] subBlocks16) {
+    public static int[] runFeistel(int[] subBlocks16, int[] key) {
         int[] currentBlock = Arrays.copyOf(subBlocks16, 8);
         for (int r = 0; r < ROUNDS; r++) {
             int rKey = getRoundKey(MASTER_KEY, r);
