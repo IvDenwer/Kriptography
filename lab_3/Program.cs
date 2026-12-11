@@ -35,6 +35,13 @@ public static void Main(string[] args)
                 Console.WriteLine("Введи текст для хэширования:");
                 Console.Write("> ");
                 string text = Console.ReadLine() ?? "";
+                byte[] allBytes = Encoding.UTF8.GetBytes(text);
+                int[] hash128 = ComputeHash128(allBytes);
+                uint hash32 = ComputeHash32(allBytes);
+                Console.WriteLine("\nХэш 128бит: " + string.Join("", hash128.Select(x => x.ToString("X4"))));
+                Console.WriteLine("Хэш 32бита: " + $"{hash32:X8}");
+
+
                 continue;
 
                 case "help":
@@ -51,15 +58,19 @@ public static void Main(string[] args)
             }
         }
     }
-    public static void preperingForHash(String text)
+    public static uint ComputeHash32(byte[] allBytes)
+{
+    int[] h128 = ComputeHash128(allBytes);
+    return ((uint)(h128[0] & 0xFFFF) << 16) | (uint)(h128[1] & 0xFFFF);
+}
+    public static int[] ComputeHash128(byte[] data)
     {
-        byte[] allBytes = Encoding.UTF8.GetBytes(text);
         int[] key = new int[8];
         Array.Copy(IV, key, 8);
-        int byteLength = allBytes.Length;
+        int byteLength = data.Length;
         int paddindLength = (16 - (byteLength % 16)) % 16;
         byte[] paddedBytes = new byte[byteLength + paddindLength];
-        Array.Copy(allBytes, paddedBytes, byteLength);
+        Array.Copy(data, paddedBytes, byteLength);
         for(int i = 0; i < paddedBytes.Length; i += 16)
         {
             byte[] block128 = new byte[16];
@@ -72,16 +83,15 @@ public static void Main(string[] args)
                 int byte2 = block128[j + 1] & 0xFF;
                 subBlocks16[j / 2] = (byte1 << 8) | byte2;
             }
-            int[] temp1 = XorBlocks(ref key, ref subBlocks16);
-
+            int[] temp1 = XorBlocks(key, subBlocks16);
+            int[] ecrypted = runFeistel(temp1, key);
+            int[] temp2 = XorBlocks( ecrypted, key);
+            key = XorBlocks(temp2, subBlocks16);
         }
+        return key;
 
     }
 
-    public static int[] ComputeHash128(byte[] data)
-    {
-        
-    }
 
 public static void printHelp()
     {
@@ -201,12 +211,14 @@ public static void printHelp()
 
     public static int shiftLeft16(int val, int count)
     {
+        val &= 0xFFFF;
         count %= 16;
         return ((val << count ) | (val >>> (16 - count))) & 0xFFFF;
     }
 
     public static int shiftRight16(int val, int count)
     {
+        val &= 0xFFFF;
         count %= 16;
         return((val >>> count) | (val << (16 - count))) & 0xFFFF;
     }
@@ -233,12 +245,12 @@ public static void printHelp()
         return (right ^ left) & 0xFFFF;
     }   
 
-    public static int[] XorBlocks(ref int[] a, ref int[] b)
+    public static int[] XorBlocks(int[] a, int[] b)
     {
         int[] result = new int[8];
         for(int i = 0; i < a.Length; i++)
         {
-            result[i] = a[i] ^ b[i];
+            result[i] = (a[i] ^ b[i]) & 0xFFFF;
         }
         return result;
     }
