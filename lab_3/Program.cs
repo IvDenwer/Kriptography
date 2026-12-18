@@ -51,7 +51,7 @@ public class App
                     continue;
 
                 case "col2":
-                    FindCollision32("for_collision.txt");
+                    FindCollision32Fast("for_collision.txt");
                     continue;
 
                 case "help":
@@ -69,98 +69,119 @@ public class App
         }
     }
 
-    public static void FindCollision32(string path)
+   
+    public static void FindCollision32Fast(string path)
+{
+    byte[] original = File.ReadAllBytes(path);
+    uint originalHash = ComputeHash32(original);
+
+    var spacePositions = new List<int>();
+    for (int i = 0; i < original.Length; i++)
     {
-        if (!File.Exists(path))
+        if (original[i] == (byte)' ')
+            spacePositions.Add(i);
+    }
+
+    if (spacePositions.Count < 8)
+    {
+        Console.WriteLine("Слишком мало пробелов");
+        return;
+    }
+
+    Console.WriteLine($"\nBirthday-поиск коллизии 32 бита для {path}");
+    Console.WriteLine($"Исходный H32: {originalHash:X8}");
+
+    var seen = new ConcurrentDictionary<uint, (long Seed, byte Mode)>();
+
+    const long maxAttempts = 200_000L;
+    long foundPairHash = -1;
+    (long Seed, byte Mode) firstVariant = default;
+    (long Seed, byte Mode) secondVariant = default;
+
+    Stopwatch sw = Stopwatch.StartNew();
+
+    Parallel.For(0, maxAttempts, (attempt, state) =>
+    {
+        if (Volatile.Read(ref foundPairHash) != -1)
         {
-            Console.WriteLine($"Файл {path} не найден!");
+            state.Stop();
             return;
         }
 
-        byte[] original = File.ReadAllBytes(path);
-        uint targetHash = ComputeHash32(original);
+        byte mode = (byte)(attempt & 1);
+        byte[] candidate = BuildCandidate(original, spacePositions, attempt, mode);
+        uint h = ComputeHash32(candidate);
 
-        Console.WriteLine($"\nПоиск коллизии 32 бита");
-        Console.WriteLine($"Целевой 32-битный хеш ({path}): {targetHash:X8}");
-        Console.WriteLine("Поиск...");
-
-        int fixedBytesCount = (original.Length / 16) * 16;
-        byte[] fixedPrefix = new byte[fixedBytesCount];
-        Array.Copy(original, 0, fixedPrefix, 0, fixedBytesCount);
-        int[] prefixState = fixedBytesCount > 0 ? ComputeHash128(fixedPrefix) : (int[])IV.Clone();
-
-        int tailLen = original.Length - fixedBytesCount;
-        byte[] tailOriginal = new byte[tailLen];
-        Array.Copy(original, fixedBytesCount, tailOriginal, 0, tailLen);
-
-        long found = -1;
-        Stopwatch sw = Stopwatch.StartNew();
-
-        Parallel.ForEach(
-            Partitioner.Create(1L, 10_000_000_000L, 50_000L),
-            () => new byte[tailLen + 36],
-            (range, state, buffer) =>
-            {
-                if (Volatile.Read(ref found) != -1)
-                {
-                    state.Stop();
-                    return buffer;
-                }
-
-                Array.Copy(tailOriginal, 0, buffer, 0, tailLen);
-
-                for (long counter = range.Item1; counter < range.Item2; counter++)
-                {
-                    if ((counter & 0x3FFF) == 0 && Volatile.Read(ref found) != -1)
-                        break;
-
-                    long temp = counter;
-                    int len = tailLen;
-                    while (temp > 0)
-                    {
-                        buffer[len++] = (temp & 1) == 0 ? (byte)' ' : (byte)'\t';
-                        temp >>= 1;
-                    }
-
-                    if (ComputeHash32FromState(buffer, len, prefixState) == targetHash)
-                    {
-                        if (Interlocked.CompareExchange(ref found, counter, -1) == -1)
-                            state.Stop();
-                        break;
-                    }
-                }
-
-                return buffer;
-            },
-            _ => { }
-        );
-
-        sw.Stop();
-
-        if (found != -1)
+        if (seen.TryGetValue(h, out var existing))
         {
-            List<byte> m2 = new List<byte>(original);
-            long temp = found;
-            while (temp > 0)
+            if (existing.Mode != mode || existing.Seed != attempt)
             {
-                m2.Add((temp & 1) == 0 ? (byte)' ' : (byte)'\t');
-                temp >>= 1;
+                byte[] existingBytes = BuildCandidate(original, spacePositions, existing.Seed, existing.Mode);
+                if (!existingBytes.AsSpan().SequenceEqual(candidate) &&
+                    Interlocked.CompareExchange(ref foundPairHash, h, -1) == -1)
+                {
+                    firstVariant = existing;
+                    secondVariant = (attempt, mode);
+                    state.Stop();
+                }
             }
-
-            byte[] m2Bytes = m2.ToArray();
-            File.WriteAllBytes("collision_m2.txt", m2Bytes);
-
-            Console.WriteLine($"Найдено за {sw.Elapsed.TotalSeconds:F2} сек!");
-            Console.WriteLine($"m1 и m2 различны: {!original.SequenceEqual(m2Bytes)}");
-            Console.WriteLine($"H32(m1) = {targetHash:X8}");
-            Console.WriteLine($"H32(m2) = {ComputeHash32(m2Bytes):X8}");
-            Console.WriteLine("Результат сохранён в файл: collision_m2.txt");
         }
         else
         {
-            Console.WriteLine("В заданном диапазоне коллизия не найдена.");
+            seen.TryAdd(h, (attempt, mode));
         }
+    });
+
+    sw.Stop();
+
+    if (foundPairHash != -1)
+    {
+        byte[] m1 = BuildCandidate(original, spacePositions, firstVariant.Seed, firstVariant.Mode);
+        byte[] m2 = BuildCandidate(original, spacePositions, secondVariant.Seed, secondVariant.Mode);
+
+        File.WriteAllBytes("collision_m1.txt", m1);
+        File.WriteAllBytes("collision_m2.txt", m2);
+
+        Console.WriteLine($"Коллизия найдена за {sw.Elapsed.TotalSeconds:F2} сек (проверено ~{seen.Count} уникальных хэшей)!");
+        Console.WriteLine($"H32(m1) = {ComputeHash32(m1):X8}, H32(m2) = {ComputeHash32(m2):X8}");
+        Console.WriteLine("Сохранено в collision_m1.txt и collision_m2.txt");
     }
+    else
+    {
+        Console.WriteLine($"За {sw.Elapsed.TotalSeconds:F2} сек коллизия не найдена (увеличь maxAttempts или добавь больше вариантов мутаций).");
+    }
+}
+
+private static byte[] BuildCandidate(byte[] original, List<int> spacePositions, long seed, byte mode)
+{
+    ulong x = (ulong)(seed + 1) * 2685821657736338717UL;
+
+    if (mode == 0)
+    {
+        int suffixLen = 1 + (int)(x % 16);
+        byte[] result = new byte[original.Length + suffixLen];
+        Buffer.BlockCopy(original, 0, result, 0, original.Length);
+        for (int i = 0; i < suffixLen; i++)
+        {
+            result[original.Length + i] = ((x >> (i % 64)) & 1UL) == 0 ? (byte)' ' : (byte)'\t';
+        }
+        return result;
+    }
+    else
+    {
+        byte[] result = (byte[])original.Clone();
+        int mutations = 1 + (int)((x >> 16) % 8);
+        for (int m = 0; m < mutations; m++)
+        {
+            x ^= x >> 12;
+            x ^= x << 25;
+            x ^= x >> 27;
+            int idx = spacePositions[(int)((x * 2685821657736338717UL) % (ulong)spacePositions.Count)];
+            result[idx] = (byte)'\t';
+        }
+        return result;
+    }
+}
 
     public static void FindColission128()
     {
