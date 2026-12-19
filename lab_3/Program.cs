@@ -194,7 +194,7 @@ private static byte[] BuildCandidate(byte[] original, List<int> spacePositions, 
         string hex1 = string.Join("", h1.Select(x => (x & 0xFFFF).ToString("X4")));
         string hex2 = string.Join("", h2.Select(x => (x & 0xFFFF).ToString("X4")));
 
-        Console.WriteLine("\n--- Поиск коллизии 128 бит (Пункт 1) ---");
+        Console.WriteLine("\nПоиск коллизии 128 бит");
         Console.WriteLine($"m1: \"Hello\" (длина {m1.Length} байт)");
         Console.WriteLine($"m2: \"Hello\\0\" (длина {m2.Length} байт)");
         Console.WriteLine($"m1 и m2 различны: {!m1.SequenceEqual(m2)}");
