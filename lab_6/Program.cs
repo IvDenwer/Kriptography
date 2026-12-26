@@ -51,13 +51,13 @@ public class App
 
     private static CurveParams GetDefaultCurve()
     {
-        BigInteger p = BigInteger.Parse("23513993033734644864661225445236900947449761005056847239");
-        BigInteger a = BigInteger.Parse("23513993033734644864661225445236900947449761005056847236");
-        BigInteger b = BigInteger.Parse("1098425598563274374691828266045611238163226900329892405");
-        BigInteger gx = BigInteger.Parse("1378045006076025062190889692057242371623120769825836264");
-        BigInteger gy = BigInteger.Parse("618107589780066286374844562589244622256882130192580595");
-        BigInteger n = BigInteger.Parse("2351399303373464486452796407577389331000421378283258251");
-        return new CurveParams(p, a, b, new EcPoint(Mod(gx, p), Mod(gy, p)), n);
+        BigInteger p = BigInteger.Parse("0ffffffff00000001000000000000000000000000ffffffffffffffffffffffff", System.Globalization.NumberStyles.HexNumber);
+        BigInteger a = p - 3;
+        BigInteger b = BigInteger.Parse("05ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b", System.Globalization.NumberStyles.HexNumber);
+        BigInteger gx = BigInteger.Parse("06b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296", System.Globalization.NumberStyles.HexNumber);
+        BigInteger gy = BigInteger.Parse("04fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5", System.Globalization.NumberStyles.HexNumber);
+        BigInteger n = BigInteger.Parse("0ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551", System.Globalization.NumberStyles.HexNumber);
+        return new CurveParams(p, a, b, new EcPoint(gx, gy), n);
     }
 
     private static CurveParams ReadCurveParams()
@@ -113,7 +113,7 @@ public class App
 
     private static void RunEcdhDemo(CurveParams c)
     {
-        Console.Write("Приватный ключ A (Enter - случайно): ");
+        Console.Write("Приватный ключ A: ");
         string aStr = (Console.ReadLine() ?? "").Trim();
         BigInteger da = string.IsNullOrEmpty(aStr) ? RandomScalar(c.N) : Mod(BigInteger.Parse(aStr), c.N);
         if (da == 0) da = 1;
